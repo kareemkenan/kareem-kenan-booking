@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز استشارة الأستاذ كريم كنان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout concept: one RTL column on the brand's green ground. A short hero, then two panels side by side (what you get and how to pay, and the booking form), then the follow links. Built to be opened from a phone link or an Instagram bio. */
+/* Layout concept: one RTL column on the brand's green ground. Input and result panels sit side by side on desktop, then stack. Below them the article 8 rate table from the textbook, with the visitor's bracket marked in the VIP mint, then the author's note and contact links. */
+:root {
+  --green-950: #04271F;
+  --green-900: #063A2E;
+  --green-800: #0B4A3B;
+  --gold: #DAA44E;
+  --gold-soft: #EBCB8C;
+  --vip: #03CA9D;
+  --ink: #F2EEE1;
+  --ink-mute: rgba(242, 238, 225, 0.78);
+  --ink-faint: rgba(242, 238, 225, 0.64);
+  --panel: rgba(4, 32, 25, 0.78);
+  --panel-deep: rgba(3, 24, 19, 0.9);
+  --line: rgba(218, 164, 78, 0.34);
+  --line-soft: rgba(242, 238, 225, 0.16);
+  --font-display: 'Aref Ruqaa', 'Amiri', serif;
+  --font-body: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--green-900);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bg { position: fixed; inset: 0; z-index: 0; background: var(--green-900) url(bg.jpg) center / cover no-repeat; }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 28, 22, 0.5), rgba(3, 28, 22, 0.8)); }
+.page { position: relative; z-index: 1; max-width: 1120px; margin-inline: auto; }
+.num { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+.cur { font-size: 0.66em; font-weight: 400; color: var(--ink-mute); margin-inline-start: 0.2em; white-space: nowrap; }
+button { font-family: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line-soft); }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand img { flex: none; width: 66px; height: auto; display: block; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.2; color: var(--gold); margin: 0; }
+.brand-sub { font-size: 13.5px; color: var(--ink-mute); margin: 0; }
+.person { text-align: left; }
+.person-name { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0; }
+.person-role { font-size: 13.5px; color: var(--ink-mute); margin: 0; }
+
+/* hero */
+.hero { padding-block: 40px 26px; max-width: 780px; }
+.eyebrow { display: inline-block; font-size: 14px; font-weight: 500; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 2px 14px; margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5.4vw, 50px); line-height: 1.55; margin: 0 0 12px; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--ink-mute); margin: 0 0 16px; max-width: 64ch; }
+.heart { font-family: var(--font-display); font-size: 22px; line-height: 1.8; color: var(--gold-soft); margin: 0; max-width: 56ch; }
+
+/* follow */
+.follow { margin-bottom: 40px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.soc { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); text-decoration: none; min-width: 0; }
+.soc:hover { border-color: var(--gold); background: rgba(218, 164, 78, 0.12); }
+.soc svg { flex: none; width: 28px; height: 28px; fill: var(--gold); }
+.soc-name { display: block; font-weight: 700; font-size: 16px; line-height: 1.4; }
+.soc-sub { display: block; font-size: 13px; color: var(--ink-mute); line-height: 1.4; overflow-wrap: anywhere; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--panel); }
+.mail svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mail-label { font-weight: 700; }
+.mail-addr { direction: ltr; unicode-bidi: isolate; user-select: all; font-size: 17px; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.btn { border: 1px solid var(--gold); background: var(--gold); color: var(--green-950); font-weight: 700; font-size: 15px; border-radius: 10px; padding: 6px 18px; cursor: pointer; }
+.btn:hover { background: var(--gold-soft); }
+.btn.ghost { background: transparent; color: var(--gold); }
+.btn.ghost:hover { background: rgba(218, 164, 78, 0.14); }
+.mail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-inline-start: auto; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+.share-note { font-size: 14px; color: var(--ink-mute); }
+
+footer { border-top: 1px solid var(--line-soft); padding-block: 26px 40px; font-size: 13.5px; color: var(--ink-faint); line-height: 1.9; display: flex; gap: 16px; align-items: flex-start; }
+footer img { flex: none; width: 44px; height: auto; display: block; }
+footer p { margin: 0 0 8px; max-width: 80ch; }
+footer .fb { color: var(--gold); font-weight: 500; }
+
+
+
+/* consultation booking */
+[hidden] { display: none !important; }
+.top-end { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+.book-cta { text-decoration: none; display: inline-block; }
+.booking { margin-bottom: 56px; scroll-margin-top: 16px; }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+.price-main { font-size: 46px; line-height: 1.2; color: var(--gold); font-weight: 700; }
+.price-main .cur { font-size: 20px; color: var(--gold-soft); }
+.price-sub { color: var(--ink-mute); font-size: 15.5px; }
+.facts { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; font-size: 15.5px; }
+.facts li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 12px; }
+.facts li::before { content: ""; width: 7px; height: 7px; margin-top: 12px; border-radius: 50%; background: var(--gold); }
+.steps-title { font-size: 16px; font-weight: 700; margin: 22px 0 0; color: var(--gold); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; font-size: 15.5px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 15px; line-height: 1; }
+.pay { margin-top: 20px; border: 1px solid var(--gold); border-radius: 12px; padding: 14px 16px; background: rgba(218, 164, 78, 0.09); }
+.pay-label { font-size: 14px; color: var(--ink-mute); margin: 0; }
+.pay-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.pay-num { direction: ltr; unicode-bidi: isolate; font-size: 28px; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere; min-width: 0; }
+.pay-note { font-size: 13.5px; color: var(--ink-faint); margin: 6px 0 0; }
+.pay-note:empty { display: none; }
+.fld { margin-bottom: 16px; min-width: 0; }
+.fld > label, .fld > .lbl { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.req { color: var(--gold); margin-inline-start: 4px; }
+.ctl { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.07); color: var(--ink); font-family: var(--font-body); font-size: 17px; padding: 10px 14px; line-height: 1.6; }
+.ctl:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(218, 164, 78, 0.25); }
+textarea.ctl { min-height: 130px; resize: vertical; }
+.ctl.ltr { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+.fld.bad .ctl, .fld.bad .file { border-color: #F2B3A6; }
+.emsg { color: #F2B3A6; font-size: 13.5px; margin: 6px 0 0; min-height: 0; }
+.emsg:empty { display: none; }
+.help { font-size: 13.5px; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.8; }
+.opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt span { display: block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 18px; font-size: 15.5px; color: var(--ink-mute); }
+.opt input:checked + span { background: var(--gold); color: var(--green-950); border-color: var(--gold); font-weight: 700; }
+.opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.file { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 1px dashed var(--gold); border-radius: 12px; padding: 14px; background: rgba(255, 255, 255, 0.04); }
+.file input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.file .btn { display: inline-block; }
+.file-name { font-size: 14px; color: var(--ink-mute); overflow-wrap: anywhere; min-width: 0; flex: 1 1 160px; }
+.prev { display: block; max-height: 150px; max-width: 100%; border-radius: 8px; border: 1px solid var(--line-soft); margin-top: 10px; }
+.btn.wide-btn { width: 100%; font-size: 18px; padding: 12px 20px; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.status { margin: 12px 0 0; font-size: 15px; min-height: 24px; color: var(--ink-mute); }
+.status.err { color: #F2B3A6; }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.done h2 { font-size: 22px; }
+.done .code { direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: 34px; font-weight: 700; color: var(--gold); letter-spacing: 0.06em; border: 1px solid var(--gold); border-radius: 12px; padding: 4px 20px; margin: 6px 0 14px; user-select: all; }
+.done p { margin: 0 0 12px; max-width: 60ch; }
+.done .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.section-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.6; margin: 0 0 6px; }
+.section-sub { color: var(--ink-mute); margin: 0 0 18px; max-width: 66ch; }
+.panel h2 { font-size: 18px; font-weight: 700; margin: 0 0 16px; color: var(--gold); }
+.price-main { color: var(--vip); }
+.price-main .cur { color: var(--gold-soft); }
+@media (max-width: 860px) {
+  .person { text-align: right; }
+  .bk-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .panel { padding: 18px; }
+  .brand-name { font-size: 28px; }
+  .brand img { width: 56px; }
+  .soc { padding: 12px; gap: 10px; }
+  .soc svg { width: 24px; height: 24px; }
+}
+
+/* v2 additions */
+.hero { max-width: none; }
+.hero-grid { display: flex; align-items: center; gap: 28px 44px; flex-wrap: wrap; }
+.hero-text { flex: 1 1 460px; min-width: 0; max-width: 760px; }
+.portrait { margin: 0; flex: none; }
+.portrait img { display: block; width: 210px; height: 210px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 7px rgba(218, 164, 78, 0.16); }
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 4px 0 14px; }
+.tcard { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--panel); }
+.tcard h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
+.tcard p { margin: 0; font-size: 15px; color: var(--ink-mute); line-height: 1.85; }
+.cred { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+.cred li { font-size: 14px; border: 1px solid var(--line-soft); border-radius: 999px; padding: 2px 14px; color: var(--ink-mute); background: var(--panel); }
+.qr { background: #fff; border-radius: 12px; padding: 10px; margin: 12px auto 6px; max-width: 280px; }
+.qr img { display: block; width: 100%; height: auto; }
+.qr-note { text-align: center; font-size: 13.5px; color: var(--ink-faint); margin: 0 0 6px; }
+.payrows { margin: 10px 0 0; display: grid; }
+.prow { padding: 10px 0; border-top: 1px solid var(--line-soft); min-width: 0; }
+.prow dt { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 2px; }
+.prow dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+.pay-num.sm { font-size: 19px; letter-spacing: 0; }
+.payname { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; }
+.btn.sm { font-size: 14px; padding: 3px 14px; }
+.optional { color: var(--ink-faint); font-weight: 400; font-size: 13.5px; margin-inline-start: 6px; }
+.doclist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.doclist:empty { display: none; }
+.doclist li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 12px; min-width: 0; }
+.doclist .dn { overflow-wrap: anywhere; min-width: 0; }
+.doclist .ds { direction: ltr; unicode-bidi: isolate; color: var(--ink-faint); white-space: nowrap; }
+textarea.ctl.tall { min-height: 210px; }
+@media (max-width: 860px) {
+  .trust { grid-template-columns: minmax(0, 1fr); }
+  .portrait { order: -1; margin-inline: auto; }
+  .hero-text { flex-basis: 100%; }
+}
+.pay-method { font-size: 16px; font-weight: 700; color: var(--gold); margin: 18px 0 0; }
+.pay-method.first { margin-top: 10px; }
+.payname { font-size: 17px; letter-spacing: 0; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="page" dir="rtl" lang="ar">
+
+  <header class="top">
+    <div class="brand">
+      <img src="logo.png" alt="شعار الأستاذ كريم كنان: ميزان العدالة وريشة قلم وحرف K" width="66" height="62">
+      <div>
+        <p class="brand-name">الكنان</p>
+        <p class="brand-sub">للمحاماة والاستشارات القانونية</p>
+      </div>
+    </div>
+    <div class="person">
+      <p class="person-name">الأستاذ كريم كنان</p>
+      <p class="person-role">محامي ومحاضر قانوني</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">استشارة قانونية مباشرة</p>
+        <h1>احجز استشارتك مع الأستاذ كريم كنان</h1>
+        <p class="lead">عشرون دقيقة تعرض فيها مسألتك علي مباشرة. تصلني تفاصيل مسألتك ومستنداتك قبل المقابلة، فأقرؤها وأبحث فيها وأستعد لها، ونستثمر الوقت كله في موقفك وخياراتك.</p>
+        <p class="heart">ما تعرضه علي يظل في إطار السرية المهنية.</p>
+      </div>
+      <figure class="portrait" id="portrait" hidden><img id="portrait-img" alt="الأستاذ كريم كنان" width="210" height="210"></figure>
+    </div>
+  </section>
+
+  <section aria-label="كيف نستثمر وقت الاستشارة">
+    <div class="trust">
+      <div class="tcard"><h3>قبل المقابلة</h3><p>أقرأ تفاصيل مسألتك ومستنداتك وأبحث فيها، فلا يضيع وقتك في التمهيد.</p></div>
+      <div class="tcard"><h3>أثناء الـ <span class="num">20</span> دقيقة</h3><p>نبدأ مباشرة من موقفك القانوني: ما لك وما عليك، وما الخيارات المتاحة أمامك.</p></div>
+      <div class="tcard"><h3>بعد الاستشارة</h3><p>تخرج وأنت تعرف خطواتك التالية وكيف تتصرف فيها.</p></div>
+    </div>
+  </section>
+
+  <section class="booking" id="book" aria-label="حجز الاستشارة">
+    <div class="bk-grid">
+
+      <div class="panel" aria-labelledby="bk-how">
+        <h2 id="bk-how">تفاصيل الاستشارة</h2>
+        <p class="price"><span class="price-main"><span class="num">400</span> <span class="cur">جنيه</span></span><span class="price-sub">تُدفع كاملة قبل الحجز</span></p>
+        <ul class="facts">
+          <li><span>مدة الاستشارة <span class="num">20</span> دقيقة.</span></li>
+          <li><span>تتم عن بُعد: مكالمة واتساب، أو مكالمة هاتفية، أو فيديو مباشر على Google Meet، حسب ما تختار.</span></li>
+          <li><span>أحدد أنا موعد المقابلة وأبلغك به بعد تأكيد الدفع.</span></li>
+          <li><span>لا أقابل أحدًا في الأماكن العامة مثل المقاهي والنوادي وما شابهها.</span></li>
+          <li><span>لا يُعتبر الحجز مؤكدًا قبل التأكد من وصول المبلغ.</span></li>
+        </ul>
+        <h3 class="steps-title">خطوات الحجز</h3>
+        <ol class="steps">
+          <li><span>حوّل <span class="num">400</span> جنيه عبر إنستاباي (بمسح الباركود أو بالعنوان) أو عبر فودافون كاش، إلى البيانات الموضحة أدناه.</span></li>
+          <li><span>صوّر شاشة التحويل بعد نجاحه.</span></li>
+          <li><span>املأ نموذج الحجز واضغط إرسال عبر واتساب، ثم أرفق صورة الشاشة والمستندات مباشرة داخل الشات.</span></li>
+          <li><span>بعد التأكد من وصول المبلغ أتواصل معك وأحدد الموعد.</span></li>
+        </ol>
+        <div class="pay">
+          <p class="pay-label">بيانات الدفع</p>
+          <p class="pay-method first">إنستاباي</p>
+          <div class="qr"><img src="instapay-qr.png" alt="باركود إنستاباي للتحويل إلى kareemkenanlaw@instapay" width="344" height="346"></div>
+          <p class="qr-note">امسح الباركود من تطبيق إنستاباي</p>
+          <dl class="payrows">
+            <div class="prow"><dt>عنوان إنستاباي</dt><dd><bdi class="pay-num sm">kareemkenanlaw@instapay</bdi><button type="button" class="btn ghost sm" data-copy="kareemkenanlaw@instapay">نسخ</button></dd></div>
+            <div class="prow"><dt>الاسم الذي يظهر عند التحويل في إنستاباي</dt><dd><bdi class="payname">كريم ح*** ا**** ع******** ا******</bdi></dd></div>
+          </dl>
+          <p class="pay-method">فودافون كاش</p>
+          <dl class="payrows">
+            <div class="prow"><dt>رقم فودافون كاش (وهو الرقم الرسمي للمكتب)</dt><dd><bdi class="pay-num">01010494633</bdi><button type="button" class="btn ghost sm" data-copy="01010494633">نسخ</button></dd></div>
+          </dl>
+          <p class="pay-note" id="bk-pay-note"></p>
+        </div>
+      </div>
+
+      <div style="min-width:0">
+        <form id="bk-form" class="panel" novalidate>
+          <h2>بيانات الحجز</h2>
+
+          <div class="fld" id="f-name">
+            <label for="bk-name">الاسم الكامل<span class="req">*</span></label>
+            <input class="ctl" id="bk-name" name="Name" type="text" autocomplete="name">
+            <p class="emsg" id="e-name"></p>
+          </div>
+          <div class="fld" id="f-phone">
+            <label for="bk-phone">رقم الهاتف (يفضّل أن يكون عليه واتساب)<span class="req">*</span></label>
+            <input class="ctl ltr" id="bk-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+            <p class="emsg" id="e-phone"></p>
+          </div>
+          <div class="fld" id="f-gov">
+            <label for="bk-gov">المحافظة<span class="req">*</span></label>
+            <input class="ctl" id="bk-gov" name="Governorate" type="text" list="gov-list" autocomplete="off">
+            <datalist id="gov-list"><option value="القاهرة"><option value="الجيزة"><option value="الإسكندرية"><option value="القليوبية"><option value="الشرقية"><option value="الدقهلية"><option value="البحيرة"><option value="المنوفية"><option value="الغربية"><option value="كفر الشيخ"><option value="دمياط"><option value="بورسعيد"><option value="الإسماعيلية"><option value="السويس"><option value="شمال سيناء"><option value="جنوب سيناء"><option value="الفيوم"><option value="بني سويف"><option value="المنيا"><option value="أسيوط"><option value="سوهاج"><option value="قنا"><option value="الأقصر"><option value="أسوان"><option value="البحر الأحمر"><option value="الوادي الجديد"><option value="مطروح"></datalist>
+            <p class="emsg" id="e-gov"></p>
+          </div>
+          <div class="fld" id="f-division">
+            <label for="bk-division">القسم أو المركز التابع له<span class="req">*</span></label>
+            <input class="ctl" id="bk-division" name="Division_or_center" type="text" autocomplete="off">
+            <p class="emsg" id="e-division"></p>
+          </div>
+          <div class="fld" id="f-address">
+            <label for="bk-address">العنوان بالتفصيل<span class="req">*</span></label>
+            <input class="ctl" id="bk-address" name="Address" type="text" autocomplete="street-address">
+            <p class="emsg" id="e-address"></p>
+          </div>
+          <div class="fld">
+            <span class="lbl" id="bk-method-l">طريقة التواصل المفضلة</span>
+            <div class="opts" role="radiogroup" aria-labelledby="bk-method-l">
+              <label class="opt"><input type="radio" name="Contact_method" value="WhatsApp call" checked><span>مكالمة واتساب</span></label>
+              <label class="opt"><input type="radio" name="Contact_method" value="Phone call"><span>مكالمة هاتفية</span></label>
+              <label class="opt"><input type="radio" name="Contact_method" value="Google Meet video"><span>فيديو مباشر على Google Meet</span></label>
+            </div>
+          </div>
+          <div class="fld" id="f-details">
+            <label for="bk-details">تفاصيل القضية أو الاستشارة<span class="req">*</span></label>
+            <textarea class="ctl tall" id="bk-details" name="Case_details"></textarea>
+            <p class="help">اكتب كل تفاصيل مسألتك بوضوح، من البداية حتى الآن: الأطراف، والتواريخ، وما حدث، وما تريد أن تعرفه. كلما كانت التفاصيل أوضح، استفدت أكثر من وقت الاستشارة.</p>
+            <p class="emsg" id="e-details"></p>
+          </div>
+          <div class="pay" style="margin:0 0 18px;border-color:var(--vip);background:rgba(3,202,157,0.08);">
+            <p style="margin:0;font-size:15.5px;font-weight:700;color:var(--vip);">إرسال صورة التحويل والمستندات</p>
+            <p style="margin:6px 0 0;font-size:15px;color:var(--ink);line-height:1.8;">بعد الضغط على الزر بالأسفل وفتح واتساب، أرفق <strong>صورة التحويل والمستندات</strong> مباشرة داخل الشات مع الرسالة الجاهزة.</p>
+          </div>
+
+          <button type="submit" class="btn wide-btn" id="bk-submit">إرسال الطلب عبر واتساب</button>
+          <p class="status" id="bk-status" role="status" aria-live="polite"></p>
+          <p class="help">بإرسال النموذج توافق على استخدام بياناتك للتواصل معك بخصوص الاستشارة فقط، وتُعامل بياناتك ومستنداتك بسرية مهنية.</p>
+        </form>
+
+        <div class="panel done" id="bk-done" hidden role="status">
+          <h2>تم إرسال طلب الحجز</h2>
+          <p>كود حجزك:</p>
+          <span class="code" id="bk-code-out"></span>
+          <p>بعد فتح واتساب، <strong>أرفق صورة التحويل والمستندات مباشرة داخل الشات</strong> واضغط إرسال. بعد التأكد من وصول المبلغ سأتواصل معك لتحديد موعد المقابلة.</p>
+          <p>لو تأخر الرد، أرسل الكود على البريد <bdi class="mail-addr">kareemkenanlaw@gmail.com</bdi>.</p>
+          <div class="row">
+            <button type="button" class="btn ghost" id="bk-copy-code">نسخ الكود</button>
+            <a class="btn" id="bk-wa" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none" hidden>أرسل الكود على واتساب</a>
+          </div>
+          <p class="pay-note" id="bk-code-note"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="follow" aria-labelledby="follow-title">
+    <h2 class="section-title" id="follow-title">تابع المحتوى القانوني</h2>
+    <p class="section-sub">شروحات قانونية مبسطة على منصاتي، وبريدي مفتوح لأي استفسار قبل الحجز.</p>
+    <div class="links">
+      <a class="soc" href="https://www.facebook.com/share/187YYK8oDx/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+        <span><span class="soc-name">فيسبوك</span><span class="soc-sub">تابع صفحتي</span></span>
+      </a>
+      <a class="soc" href="https://www.tiktok.com/@kareemkenanlaw" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        <span><span class="soc-name">تيك توك</span><span class="soc-sub"><bdi>@kareemkenanlaw</bdi></span></span>
+      </a>
+      <a class="soc" href="https://www.instagram.com/kareemkenanlaw" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+        <span><span class="soc-name">إنستجرام</span><span class="soc-sub"><bdi>@kareemkenanlaw</bdi></span></span>
+      </a>
+      <a class="soc" href="https://www.youtube.com/@KareemKenanLaw" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span><span class="soc-name">يوتيوب</span><span class="soc-sub"><bdi>@KareemKenanLaw</bdi></span></span>
+      </a>
+      <a class="soc" href="https://www.linkedin.com/in/kareem-kenan" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span><span class="soc-name">لينكد إن</span><span class="soc-sub"><bdi>kareem-kenan</bdi></span></span>
+      </a>
+    </div>
+    <div class="mail">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7.5l9 6.5 9-6.5"/></svg>
+      <span class="mail-label">البريد الإلكتروني</span>
+      <bdi class="mail-addr" id="mail-addr">kareemkenanlaw@gmail.com</bdi>
+      <div class="mail-actions">
+        <button type="button" class="btn ghost" id="copy-mail">نسخ البريد</button>
+        <a class="btn" href="mailto:kareemkenanlaw@gmail.com" style="text-decoration:none;display:inline-block;">فتح البريد</a>
+      </div>
+    </div>
+    <p class="share-note" id="mail-note" style="margin:8px 4px 0;"></p>
+  </section>
+
+  <footer>
+    <img src="logo.png" alt="" width="44" height="41">
+    <div>
+      <p><span class="fb">الكنان للمحاماة والاستشارات القانونية</span> · الأستاذ كريم كنان</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+try { document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar'); } catch (e) {}
+
+/* ===== Consultation booking (WhatsApp Only) ===== */
+(function () {
+  var BOOKING = {
+    whatsapp: '201010494633'   /* رقم واتساب بالصيغة الدولية بدون + */
+  };
+  var form = document.getElementById('bk-form');
+  if (!form) return;
+  var statusEl = document.getElementById('bk-status');
+  var btn = document.getElementById('bk-submit');
+  var done = document.getElementById('bk-done');
+  var code = '';
+
+  function copyText(text, noteEl, okMsg, failMsg) {
+    var ok = function () { noteEl.textContent = okMsg; };
+    var fail = function () { noteEl.textContent = failMsg; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fail); }
+      else { fail(); }
+    } catch (e) { fail(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      copyText(b.getAttribute('data-copy'), document.getElementById('bk-pay-note'), 'تم النسخ.', 'تعذّر النسخ، حدّد النص وانسخه.');
+    });
+  });
+  document.getElementById('bk-copy-code').addEventListener('click', function () {
+    copyText(code, document.getElementById('bk-code-note'), 'تم نسخ الكود.', 'تعذّر النسخ، حدّد الكود وانسخه.');
+  });
+
+  function toLatin(s) {
+    return String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+                    .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  }
+  function makeCode() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return 'KK-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+  }
+  function setErr(key, msg) {
+    var f = document.getElementById('f-' + key), m = document.getElementById('e-' + key);
+    if (f) f.classList.toggle('bad', !!msg);
+    if (m) m.textContent = msg || '';
+  }
+  function say(msg, isErr) { statusEl.textContent = msg; statusEl.className = 'status' + (isErr ? ' err' : ''); }
+
+  function validate() {
+    var bad = [];
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var phone = toLatin(v('Phone')).replace(/[\s\-()]/g, '');
+    if (phone.indexOf('0020') === 0) phone = '+' + phone.slice(2);
+    if (v('Name').length < 3) bad.push(['name', 'اكتب اسمك الكامل.', 'bk-name']);
+    if (!/^\+?\d{8,15}$/.test(phone)) bad.push(['phone', 'اكتب رقم هاتف صحيحًا.', 'bk-phone']);
+    if (v('Governorate').length < 2) bad.push(['gov', 'اكتب المحافظة.', 'bk-gov']);
+    if (v('Division_or_center').length < 2) bad.push(['division', 'اكتب القسم أو المركز التابع له.', 'bk-division']);
+    if (v('Address').length < 5) bad.push(['address', 'اكتب العنوان بالتفصيل.', 'bk-address']);
+    if (v('Case_details').length < 30) bad.push(['details', 'اكتب تفاصيل مسألتك بوضوح (30 حرفًا على الأقل).', 'bk-details']);
+    ['name', 'phone', 'gov', 'division', 'address', 'details'].forEach(function (k) { setErr(k, ''); });
+    bad.forEach(function (b) { setErr(b[0], b[1]); });
+    if (bad.length) { var el = document.getElementById(bad[0][2]); if (el && el.focus) el.focus(); return null; }
+    return phone;
+  }
+
+  /* clear a field's message as soon as the visitor edits it */
+  [['bk-name', 'name'], ['bk-phone', 'phone'], ['bk-gov', 'gov'], ['bk-division', 'division'], ['bk-address', 'address'], ['bk-details', 'details']].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener('input', function () { setErr(p[1], ''); });
+  });
+
+  function buildWhatsAppMessage(bookingCode, phone) {
+    var g = function (name) { return (form.elements[name] && form.elements[name].value || '').trim(); };
+    var methodInput = form.querySelector('input[name="Contact_method"]:checked');
+    var methodLabel = methodInput && methodInput.nextElementSibling ? methodInput.nextElementSibling.textContent.trim() : g('Contact_method');
+
+    return [
+      'السلام عليكم أستاذ كريم، أرغب في حجز استشارة قانونية:',
+      '• كود الحجز: ' + bookingCode,
+      '• الاسم: ' + g('Name'),
+      '• الهاتف: ' + phone,
+      '• المحافظة: ' + g('Governorate'),
+      '• القسم/المركز: ' + g('Division_or_center'),
+      '• العنوان: ' + g('Address'),
+      '• طريقة التواصل المفضلة: ' + methodLabel,
+      '• المبلغ: 400 جنيه',
+      '• تفاصيل المسألة:',
+      g('Case_details'),
+      '',
+      '— سأرفق صورة التحويل والمستندات مباشرة هنا في الشات.'
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var phone = validate();
+    if (!phone) { say('راجع الحقول المحددة بالأحمر.', true); return; }
+
+    code = makeCode();
+    form.elements['Phone'].value = phone;
+
+    var waUrl = 'https://wa.me/' + BOOKING.whatsapp + '?text=' + encodeURIComponent(buildWhatsAppMessage(code, phone));
+    document.getElementById('bk-code-out').textContent = code;
+    var wa = document.getElementById('bk-wa');
+    wa.href = waUrl;
+    wa.textContent = 'افتح واتساب وأرفق صورة التحويل والمستندات';
+    wa.hidden = false;
+
+    say('جارٍ فتح واتساب...', false);
+    var win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      document.getElementById('bk-code-note').textContent = 'إذا لم يُفتح واتساب تلقائيًا، اضغط على الزر بالأسفل.';
+    }
+
+    form.hidden = true;
+    done.hidden = false;
+    try { done.scrollIntoView({ block: 'start' }); } catch (err) {}
+  });
+})();
+
+/* personal photo: shows only if photo.jpg exists next to this page */
+(function () {
+  var fig = document.getElementById('portrait');
+  if (!fig) return;
+  var t = new Image();
+  t.onload = function () { document.getElementById('portrait-img').src = 'photo.jpg'; fig.hidden = false; };
+  t.src = 'photo.jpg';
+})();
+
+(function () {
+  var btn = document.getElementById('copy-mail');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var note = document.getElementById('mail-note');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('kareemkenanlaw@gmail.com').then(function () { note.textContent = 'تم نسخ البريد.'; }, function () { note.textContent = 'تعذّر النسخ، حدّد العنوان وانسخه.'; });
+      } else { note.textContent = 'تعذّر النسخ، حدّد العنوان وانسخه.'; }
+    } catch (e) { note.textContent = 'تعذّر النسخ، حدّد العنوان وانسخه.'; }
+  });
+})();
+</script>
+</body>
+</html>
